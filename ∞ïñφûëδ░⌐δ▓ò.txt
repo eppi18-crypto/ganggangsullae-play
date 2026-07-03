@@ -1,0 +1,23 @@
+강강술래 이중언어 놀이마당 - 내부 저장용 최종 파일
+
+[구조]
+- index.html
+- assets/videos/daedong_full_intro.mp4
+- part1/index.html
+- part1/assets/images 및 videos
+- part2/index.html
+- part2/assets/images 및 videos
+
+[사용법]
+1. ZIP 파일을 반드시 압축 해제합니다.
+2. 폴더 구조를 유지한 상태에서 index.html을 엽니다.
+3. 1편 또는 2편을 선택합니다.
+
+[터치/클릭 안정화]
+- 첫 화면의 1편/2편 버튼은 순수 링크 방식입니다.
+- part1, part2 내부 버튼은 touchend/pointerup 보정 코드가 들어갔습니다.
+- 이전에 생긴 자바스크립트 문법 오류는 node --check로 검사했습니다.
+
+[주의]
+- 파일 미리보기 앱에서는 자바스크립트가 제한될 수 있습니다. 가능하면 스탠바이미 웹브라우저/Chrome/Edge에서 index.html을 여세요.
+- 영상 파일 용량이 크므로 압축 해제와 첫 영상 재생에 시간이 걸릴 수 있습니다.

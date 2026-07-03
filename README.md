@@ -1,25 +1,34 @@
-# 강강술래 이중언어 놀이마당 - 분할 버전
+# 강강술래 이중언어 놀이마당 - GitHub Pages용
 
-## 구조
-- `index.html`: 1편/2편 선택 화면
-- `part1/index.html`: 남생아 놀아라 + 고사리꺾자
-- `part2/index.html`: 바늘귀 꿰자 + 대문놀이
-- 각 part 폴더 안의 `assets/`: 해당 편에서 쓰는 이미지만 포함
+## 업로드 구조
 
-## GitHub Pages 업로드
-압축을 푼 뒤 아래 항목을 저장소 루트에 업로드합니다.
+압축을 풀고 아래 항목을 GitHub 저장소 루트에 업로드하세요.
 
 - `index.html`
-- `part1/` 폴더 전체
-- `part2/` 폴더 전체
+- `assets/`
+- `part1/`
+- `part2/`
 - `.nojekyll`
 - `README.md`
+- `실행방법.txt`
 
-기존 저장소 주소는 그대로 유지됩니다.
+## GitHub Pages 설정
+
+Settings → Pages → Deploy from a branch → Branch: `main` → Folder: `/(root)` → Save
+
+## 접속 주소 예시
+
+`https://eppi18-crypto.github.io/ganggangsullae-play/`
+
+## 수정 내용
+
+- Google Drive 영상 링크 대신 `assets/videos` 안의 로컬 영상 파일을 사용합니다.
+- part1, part2 첫 화면의 대동놀이 전체 영상이 자동 재생됩니다.
+- 화면 전환 시 재생 중인 영상이 자동으로 멈춥니다.
+- `처음으로 돌아가기` 버튼은 왼쪽 위 `뒤로 가기` 버튼 옆에 배치되어 있습니다.
+- GitHub 웹 업로드를 고려하여 가장 큰 대동놀이 영상을 추가 압축했습니다.
 
 
-## 수정 사항
-- `part2`의 대문놀이 원래 놀이 영상을 아래 Google Drive 영상으로 수정했습니다.
-- 원래 놀이 영상 iframe 주소: `https://drive.google.com/file/d/1bCGvsBpC9Rhg-krC0-KA_Kd8T-reom5G/preview`
-- 원본 공유 주소: `https://drive.google.com/file/d/1bCGvsBpC9Rhg-krC0-KA_Kd8T-reom5G/view?usp=drive_link`
-- 오른쪽 `도착한 나라의 놀이마당` 영상은 기존 설정을 유지했습니다.
+## 웹 업로드 안전 버전
+이 버전은 GitHub 웹 업로드에서 실패하지 않도록 큰 영상 파일을 추가 압축했습니다.
+각 영상 파일이 약 10MB 이하가 되도록 조정했습니다.

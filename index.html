@@ -1,76 +1,62 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>강강술래 이중언어 놀이마당</title>
-  <style>
-    body{
-      margin:0;
-      min-height:100vh;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:radial-gradient(circle at 85% 12%,rgba(255,235,120,.55),transparent 13%),
-                 radial-gradient(circle at 10% 30%,rgba(20,184,166,.24),transparent 18%),
-                 linear-gradient(145deg,#07111f,#10233a 55%,#070b1b);
-      color:#fff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:32px;
-      box-sizing:border-box;
-    }
-    .wrap{
-      width:min(960px,96vw);
-      text-align:center;
-      background:rgba(5,18,31,.82);
-      border:2px solid rgba(94,234,212,.35);
-      border-radius:32px;
-      padding:38px 28px;
-      box-shadow:0 26px 70px rgba(0,0,0,.38);
-    }
-    h1{font-size:clamp(34px,5vw,64px); margin:0 0 8px; color:#fde68a;}
-    p{font-size:clamp(16px,2vw,24px); color:#dbeafe; margin:0 0 34px; font-weight:800;}
-    .cards{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
-    a{
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-      text-decoration:none;
-      color:#0f172a;
-      background:#fff;
-      border-radius:28px;
-      padding:28px 22px;
-      min-height:190px;
-      justify-content:center;
-      box-shadow:0 18px 42px rgba(0,0,0,.28);
-      border:3px solid rgba(250,204,21,.8);
-      transition:transform .16s ease, filter .16s ease;
-    }
-    a:hover{transform:translateY(-5px); filter:brightness(1.03);}
-    .emoji{font-size:52px;}
-    .title{font-size:30px; font-weight:1000;}
-    .desc{font-size:18px; color:#334155; font-weight:900; line-height:1.45;}
-    .note{margin-top:30px; color:#bae6fd; font-size:14px;}
-    @media(max-width:740px){.cards{grid-template-columns:1fr;} body{padding:18px}.wrap{padding:28px 18px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강강술래 이중언어 놀이마당 - 내부 저장용</title>
+<style>
+  html, body { touch-action: manipulation; -webkit-tap-highlight-color: rgba(250,204,21,.45); }
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 82% 12%,rgba(255,235,120,.55),transparent 14%),radial-gradient(circle at 8% 28%,rgba(20,184,166,.28),transparent 18%),linear-gradient(145deg,#07111f,#10233a 55%,#070b1b);color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box;}
+  main{width:min(1040px,96vw);text-align:center;background:rgba(5,18,31,.86);border:2px solid rgba(94,234,212,.38);border-radius:32px;padding:36px 28px;box-shadow:0 26px 70px rgba(0,0,0,.38);}
+  h1{font-size:clamp(32px,5vw,62px);margin:0 0 10px;color:#fde68a;}
+  p{font-size:clamp(15px,2vw,22px);color:#dbeafe;margin:0 0 26px;font-weight:800;}
+  .videoBox{margin:0 auto 28px;max-width:780px;background:rgba(15,23,42,.7);border:2px solid rgba(250,204,21,.42);border-radius:24px;padding:16px;}
+  .videoBox video{display:none;width:100%;max-height:46vh;background:#000;border-radius:18px;object-fit:contain;}
+  .videoBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 24px;border-radius:999px;border:0;background:#facc15;color:#0f172a;font-size:20px;font-weight:1000;cursor:pointer;touch-action:manipulation;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  a.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#0f172a;background:#fff;border-radius:30px;padding:34px 22px;min-height:210px;justify-content:center;box-shadow:0 18px 42px rgba(0,0,0,.28);border:4px solid rgba(250,204,21,.9);touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:rgba(250,204,21,.45);}
+  a.card *{pointer-events:none;} a.card:active,.videoBtn:active{transform:scale(.97);filter:brightness(.98);}
+  .emoji{font-size:58px}.title{font-size:32px;font-weight:1000}.desc{font-size:20px;color:#334155;font-weight:900;line-height:1.5}
+  .note{margin-top:24px;color:#bae6fd;font-size:14px;font-weight:700;line-height:1.7}
+  @media(max-width:740px){.cards{grid-template-columns:1fr;}body{padding:16px}main{padding:26px 16px}.videoBox video{max-height:38vh}}
+</style>
+<script>
+function playFullIntro(){
+  var v=document.getElementById('fullIntroVideo');
+  var b=document.getElementById('fullIntroBtn');
+  if(!v.src) v.src='assets/videos/daedong_full_intro.mp4';
+  v.style.display='block';
+  b.textContent='대동놀이 전체 영상 재생/일시정지';
+  if(v.paused) v.play(); else v.pause();
+  return false;
+}
+document.addEventListener('touchend',function(e){
+  var t=e.target.closest && e.target.closest('button');
+  if(t && t.id==='fullIntroBtn'){e.preventDefault();playFullIntro();}
+},true);
+
+// root auto play helper
+window.addEventListener('load', function(){
+  var v=document.getElementById('fullIntroVideo');
+  if(v){
+    v.muted=true;
+    try{ var p=v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+});
+</script>
 </head>
 <body>
-  <main class="wrap">
-    <h1>강강술래 이중언어 놀이마당</h1>
-    <p>스탠바이미 빠른 실행용 분할 버전</p>
-    <section class="cards">
-      <a href="part1/">
-        <span class="emoji">🐢🌿</span>
-        <span class="title">1편 열기</span>
-        <span class="desc">남생아 놀아라<br>고사리꺾자</span>
-      </a>
-      <a href="part2/">
-        <span class="emoji">🧵🚪</span>
-        <span class="title">2편 열기</span>
-        <span class="desc">바늘귀 꿰자<br>대문놀이</span>
-      </a>
-    </section>
-    <div class="note">각 놀이 2개씩 따로 불러와 스탠바이미에서 더 가볍게 실행됩니다.</div>
-  </main>
+<main>
+  <h1>강강술래 이중언어 놀이마당</h1>
+  <p>내부 저장용 · 사진/영상 assets 분리형</p>
+  <section class="videoBox">
+    <video id="fullIntroVideo" controls autoplay muted playsinline preload="metadata" src="assets/videos/daedong_full_intro.mp4" style="display:block"></video>
+  </section>
+  <section class="cards">
+    <a class="card" href="./part1/index.html"><span class="emoji">🐢🌿</span><span class="title">1편 열기</span><span class="desc">남생아 놀아라<br>고사리꺾자</span></a>
+    <a class="card" href="./part2/index.html"><span class="emoji">🧵🚪</span><span class="title">2편 열기</span><span class="desc">바늘귀 꿰자<br>대문놀이</span></a>
+  </section>
+  <div class="note">영상은 Google Drive 링크가 아니라 assets/videos 폴더의 로컬 파일로 재생됩니다.<br>압축 해제 후 폴더 구조를 그대로 유지하세요.</div>
+</main>
 </body>
 </html>

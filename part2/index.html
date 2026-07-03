@@ -1241,10 +1241,13 @@
   }
   .split-home-link{
     position:fixed;
-    right:18px;
-    bottom:18px;
+    top:16px;
+    left:150px;
+    right:auto;
+    bottom:auto;
     z-index:80;
-    padding:12px 18px;
+    padding:10px 16px;
+    min-height:44px;
     border-radius:999px;
     background:#facc15;
     color:#0f172a;
@@ -1262,6 +1265,96 @@
 
 <link rel="preload" as="image" href="assets/boardgame/board_base.webp">
 <link rel="preload" as="image" href="assets/main/main_hatmatch.webp">
+
+
+<style id="stanbyme-touch-fix-style-final">
+  html, body {
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: rgba(250,204,21,.45) !important;
+  }
+  button, a, [onclick], [role="button"],
+  .country-chip, .country-choice,
+  .menu-card, .food-card, .drop-zone,
+  .hat-child-card, .hat-source-card,
+  .final-board-cell, .final-roll-btn, .final-reset-mini {
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    cursor: pointer !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+  button *, a *, [onclick] * { pointer-events: none !important; }
+  input, textarea, select, canvas, iframe, video,
+  input *, textarea *, select *, canvas *, iframe *, video * { pointer-events: auto !important; }
+  button, a { min-height: 44px; }
+  video.w-full.h-full, video.local-video-player {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #000 !important;
+    border-radius: 1rem !important;
+  }
+  .split-home-link {
+    pointer-events: auto !important;
+    z-index: 99990 !important;
+  }
+</style>
+<script id="stanbyme-touch-fix-script-final">
+(function(){
+  var lastTouch = 0;
+
+  function closestInteractive(el){
+    if(!el) return null;
+    return el.closest && el.closest('button, a, [onclick], [role="button"], .final-board-cell');
+  }
+
+  function trigger(el, ev){
+    var target = closestInteractive(el);
+    if(!target) return;
+    if(target.tagName && target.tagName.toLowerCase() === 'a') return;
+    if(ev){ ev.preventDefault(); ev.stopPropagation(); }
+    try { target.click(); }
+    catch(e) {
+      var code = target.getAttribute && target.getAttribute('onclick');
+      if(code){ try { (new Function(code)).call(target); } catch(err) {} }
+    }
+  }
+
+  document.addEventListener('touchend', function(ev){
+    lastTouch = Date.now();
+    trigger(ev.target, ev);
+  }, true);
+
+  document.addEventListener('pointerup', function(ev){
+    if(ev.pointerType === 'touch' && Date.now() - lastTouch > 450){
+      trigger(ev.target, ev);
+    }
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('button, a, [onclick], [role="button"], .final-board-cell').forEach(function(el){
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      el.style.pointerEvents = 'auto';
+      el.style.touchAction = 'manipulation';
+    });
+
+    // 영상은 처음에는 src만 설정되어도 브라우저가 과하게 읽지 않도록 preload=none 유지
+    document.querySelectorAll('video').forEach(function(v){
+      if (v.id === 'video-daedong-lobby') {
+        v.setAttribute('preload', 'metadata');
+        v.setAttribute('autoplay', '');
+        v.setAttribute('muted', '');
+        v.muted = true;
+      } else {
+        v.setAttribute('preload', 'none');
+      }
+      v.setAttribute('playsinline', '');
+      v.setAttribute('controls', '');
+    });
+  });
+})();
+</script>
+
 </head>
 <body class="min-h-screen text-slate-100 relative pb-16 selection:bg-yellow-300 selection:text-slate-900">
 
@@ -1397,7 +1490,7 @@
         </div>
 
         <div class="aspect-video w-full rounded-2xl overflow-hidden border-4 border-amber-800/80 bg-black shadow-2xl relative group">
-          <iframe class="w-full h-full" src="https://drive.google.com/file/d/1NShNGl4Jy1iV2UWwDZPUZLwJihRPOndV/preview" frameborder="0" allowfullscreen></iframe>
+          <video id="video-daedong-lobby" class="w-full h-full local-video-player" src="../assets/videos/daedong_full_intro.mp4" controls autoplay muted playsinline preload="metadata"></video>
         </div>
       </div>
     </section>
@@ -1420,7 +1513,7 @@
             <i class="fa-regular fa-circle-play"></i> 남생아 놀아라 원래 놀이 영상
           </h3>
           <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-teal-500/50 bg-black shadow-lg">
-            <iframe id="video-namsaeng" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+            <video id="video-namsaeng" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
           </div>
         </div>
 
@@ -1502,7 +1595,7 @@
           <div class="flex flex-col gap-2">
             <span class="text-sm md:text-lg font-bold text-yellow-300"><i class="fa-solid fa-play-circle"></i> 전통 융합 놀이 배우기 비디오</span>
             <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-teal-500/40 bg-black shadow-lg">
-              <iframe id="video-namsaeng-detail" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+              <video id="video-namsaeng-detail" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
             </div>
           </div>
 
@@ -1551,7 +1644,7 @@
             <i class="fa-regular fa-circle-play"></i> 고사리꺾자 원래 놀이 영상
           </h3>
           <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-emerald-500/50 bg-black shadow-lg">
-            <iframe id="video-gosari" class="w-full h-full" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <video id="video-gosari" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
           </div>
         </div>
 
@@ -1635,7 +1728,7 @@
           <div class="flex flex-col gap-2">
             <span class="text-sm md:text-lg font-bold text-yellow-300"><i class="fa-solid fa-play-circle"></i> 전통 융합 놀이 배우기 비디오</span>
             <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-emerald-500/40 bg-black shadow-lg">
-              <iframe id="video-gosari-detail" class="w-full h-full" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              <video id="video-gosari-detail" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
             </div>
           </div>
 
@@ -1683,7 +1776,7 @@
             <i class="fa-regular fa-circle-play"></i> 바늘귀 꿰자 원래 놀이 영상
           </h3>
           <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-indigo-500/50 bg-black shadow-lg">
-            <iframe id="video-silhechigi" class="w-full h-full" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <video id="video-silhechigi" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
           </div>
         </div>
 
@@ -1758,7 +1851,7 @@
           <div class="flex flex-col gap-2">
             <span class="text-sm md:text-base font-bold text-yellow-300"><i class="fa-solid fa-play-circle"></i> 전통 융합 놀이 배우기 비디오</span>
             <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-indigo-500/40 bg-black shadow-lg">
-              <iframe id="video-silhechigi-detail" class="w-full h-full" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              <video id="video-silhechigi-detail" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
             </div>
           </div>
 
@@ -1806,7 +1899,7 @@
             <i class="fa-regular fa-circle-play"></i> 대문놀이 원래 놀이 영상
           </h3>
           <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-rose-500/50 bg-black shadow-lg">
-            <iframe id="video-daemun" class="w-full h-full" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <video id="video-daemun" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
           </div>
         </div>
 
@@ -1875,7 +1968,7 @@
             </div>
             <div id="daemun-inline-country-selector" class="country-select-bar"></div>
             <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-rose-500/40 bg-black shadow-lg mb-4">
-              <iframe id="video-daemun-inline" class="w-full h-full" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              <video id="video-daemun-inline" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
             </div>
             <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 inline-lyrics-box">
               <div class="flex items-center justify-between mb-3 border-b border-slate-700 pb-2">
@@ -1905,7 +1998,7 @@
           <div class="flex flex-col gap-2">
             <span class="text-sm md:text-lg font-bold text-yellow-300"><i class="fa-solid fa-play-circle"></i> 전통 융합 놀이 배우기 비디오</span>
             <div class="aspect-video w-full rounded-2xl overflow-hidden border-2 border-rose-500/40 bg-black shadow-lg">
-              <iframe id="video-daemun-detail" class="w-full h-full" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              <video id="video-daemun-detail" class="w-full h-full local-video-player" controls playsinline preload="none"></video>
             </div>
           </div>
 
@@ -1965,16 +2058,18 @@
     let navigationHistory = [];
     
     // 오리지널 및 융합 미디어 재생기 프리셋 경로 설정
-    const videoUrlBase = "https://drive.google.com/file/d/102R_7sDmdXo0XoKHAXYH3I1vP5OIfgLa/preview";
-    const videoUrlDaemun = "https://drive.google.com/file/d/1uFPG-kxRz-2wH4A1pa_0Iy-vCbEBwKrM/preview";
-    const videoUrlDaemunOriginal = "https://drive.google.com/file/d/1bCGvsBpC9Rhg-krC0-KA_Kd8T-reom5G/preview";
+    const videoUrlBase = "../assets/videos/daedong_full_intro.mp4";
+    const videoUrlDaemun = "assets/videos/daemun_after_boardgame.mp4";
+    const videoUrlDaemunOriginal = "assets/videos/daemun_original.mp4";
     
     // 남생아 놀아라 응용게임 전용 비디오 프리셋 경로 (요청하신 링크로 교체!)
-    const videoUrlNamsaeng = "https://drive.google.com/file/d/1_0BXG44WEdzah2TmisqcauymnQn49zEq/preview";
-    const videoUrlNamsaengDetail = "https://drive.google.com/file/d/1TZQTmgpsiSEc4ocuJNpjKOAIg01mgyA8/preview"; // 응용게임 후 보이는 모든 영상
+    const videoUrlNamsaeng = "assets/videos/namsaeng_original.mp4";
+    const videoUrlNamsaengDetail = "assets/videos/namsaeng_after_line_game.mp4"; // 응용게임 후 보이는 모든 영상
     
-    const videoUrlGosari = "https://drive.google.com/file/d/1SXoOFPh-plGMGrxuPRMlRdtDXDjZ_nO2/preview";
-    const videoUrlSilhechigi = "https://drive.google.com/file/d/1Je7ssBTF8stDUbmCkn5PwkpuWf-Eb7V5/preview";
+    const videoUrlGosari = "assets/videos/gosari_after_food_game.mp4";
+    const videoUrlGosariOriginal = "assets/videos/gosari_original.mp4";
+    const videoUrlSilhechigi = "assets/videos/silhechigi_after_hat_game.mp4";
+    const videoUrlSilhechigiOriginal = "assets/videos/silhechigi_original.mp4";
 
     // Suno AI API 기본 설정 (전송해주신 API 키 전면 하드코딩)
     const SUNO_API_KEY = "9b02618d19128d3773606336cde3c4fd";
@@ -2017,12 +2112,46 @@
     let currentBoardCell = 0;
     let isDiceRolling = false;
 
+
+    function pauseAllVideos() {
+      document.querySelectorAll('video').forEach(function(v) {
+        try {
+          v.pause();
+          // src는 유지해서 다시 돌아왔을 때 빠르게 재생되도록 함
+        } catch (e) {}
+      });
+    }
+
+    function playDaedongLobbyVideo() {
+      const v = document.getElementById('video-daedong-lobby');
+      if (!v) return;
+      if (!v.src) v.src = videoUrlBase;
+      v.muted = true; // 자동재생 안정화: 브라우저 정책상 무음 자동재생이 가장 안전함
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('autoplay', '');
+      try {
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(function(){});
+      } catch (e) {}
+    }
+
+    function manageVideosForPage(pageId) {
+      pauseAllVideos();
+      if (pageId === 'page-lobby') {
+        setTimeout(playDaedongLobbyVideo, 80);
+      }
+    }
+
     window.onload = function() {
       initGarmentGame();
+      playDaedongLobbyVideo();
     };
 
     function switchPage(pageId) {
       if (currentPageId === pageId) return;
+      // 화면 전환 시 영상 정지
+      pauseAllVideos();
 
       // 히스토리 관리 및 에러 방지 처리
       navigationHistory.push(currentPageId);
@@ -2044,6 +2173,7 @@
       }
 
       currentPageId = pageId;
+      manageVideosForPage(pageId);
       window.scrollTo(0, 0); // 화면 맨 위로 이동
       
       // 선잇기 전용 캔버스 리사이징 트리거
@@ -2058,6 +2188,8 @@
     }
 
     function goBack() {
+      // 뒤로가기 시 영상 정지
+      pauseAllVideos();
       if (navigationHistory.length === 0) {
         goLobby();
         return;
@@ -2071,6 +2203,7 @@
       if (newPage) newPage.classList.add('active');
 
       currentPageId = prevPageId;
+      manageVideosForPage(currentPageId);
       window.scrollTo(0, 0); // 화면 맨 위로 이동
 
       if (navigationHistory.length === 0 || currentPageId === 'page-lobby') {
@@ -2086,6 +2219,8 @@
     }
 
     function goLobby() {
+      // 로비 이동 시 영상 정지
+      pauseAllVideos();
       stopAllTTS();
       if (typeof resetGarmentGame === 'function') resetGarmentGame();
       if (typeof resetBoardGame === 'function') resetBoardGame();
@@ -2101,6 +2236,7 @@
       if (oldPage) oldPage.classList.remove('active');
       if (newPage) newPage.classList.add('active');
       currentPageId = 'page-lobby';
+      manageVideosForPage('page-lobby');
       window.scrollTo(0, 0);
     }
 
@@ -2109,18 +2245,11 @@
       if (theme === 'silhechigi') {
         switchPage('page-silhechigi-intro');
         const v = document.getElementById('video-silhechigi');
-        if (v && !v.src) v.src = videoUrlSilhechigi;
+        if (v && !v.src) v.src = videoUrlSilhechigiOriginal;
       } else if (theme === 'daemun') {
         switchPage('page-daemun-intro');
         const v = document.getElementById('video-daemun');
         if (v && !v.src) v.src = videoUrlDaemunOriginal;
-      }
-    } else if (theme === 'gosari') {
-        switchPage('page-gosari-intro');
-      } else if (theme === 'silhechigi') {
-        switchPage('page-silhechigi-intro');
-      } else if (theme === 'daemun') {
-        switchPage('page-daemun-intro');
       }
     }
 
@@ -3442,6 +3571,6 @@
 })();
 </script>
 
-<a href="../" class="split-home-link cute-font">전체 선택 화면</a>
+<a href="../index.html" class="split-home-link cute-font">처음으로 돌아가기</a>
 </body>
 </html>
